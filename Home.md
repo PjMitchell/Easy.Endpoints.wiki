@@ -19,3 +19,13 @@ app.UseEndpoints(endpoints =>
     endpoints.AddEasyEndpoints();  
   });
 ```
+
+Will scan for implementations of IEndpoint, and IEndpointHandler and wire them into routing
+
+## IEndpoint
+```csharp
+public interface IEndpoint  
+{  
+    Task HandleRequestAsync(EndpointContext endpointContext);  
+}  
+```
