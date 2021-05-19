@@ -1,0 +1,1 @@
+Endpoint handlers are custom interfaces that implements IEndpointHandler. They can use the same attributes as Endpoints and are associated with an endpoint that calls the handler
