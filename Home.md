@@ -46,4 +46,22 @@ Conventions:
   * GetPeopleEndpoint: GET: [endpoint] = People, 
   * PostPeopleEndpointHandler: POST: [endpoint] = People
 * [controller] Defined by [EndpointController("ControllerName")]
-* [type] Defined when using generic endpoints
+* [type] Defined when using generic endpoints  
+
+### Generic handler
+Can declare generic handlers that can build routes for types  
+POST: /Animal/Cow  
+POST: /Animal/Dog  
+```csharp
+[EndpointController("Animal")]
+[KnownTypes("Cow", typeof(Cow))]
+[KnownTypes("Dog", typeof(Dog))]
+[Post("[controller]/[type]")]
+public class AnimalEndpointHandler<TAnimal> : IJsonEndpointHandler<TAnimal, string> where TAnimal : IAnimal
+{
+    public Task<string> HandleAsync(TAnimal body, CancellationToken cancellationToken)
+    {
+        return Task.FromResult(body.Says());
+    }
+}
+``` 
