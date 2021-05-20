@@ -29,3 +29,21 @@ public interface IEndpoint
     Task HandleRequestAsync(EndpointContext endpointContext);  
 }  
 ```
+
+## Routing
+Can apply routing and methods via attributes.
+
+```csharp
+[Get("TestRoute/{id:int}")]
+public class SampleEndpoint : IEndpoint
+{  
+    Task HandleRequestAsync(EndpointContext endpointContext);  
+}  
+```
+Default routing pattern is "[endpoint]".  
+Conventions:
+* [endpoint] Endpoint Name trimmed for verb and Endpoint e.g
+  * GetPeopleEndpoint: GET: [endpoint] = People, 
+  * PostPeopleEndpointHandler: POST: [endpoint] = People
+* [controller] Defined by [EndpointController("ControllerName")]
+* [type] Defined when using generic endpoints
