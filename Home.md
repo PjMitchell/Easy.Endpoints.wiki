@@ -20,15 +20,23 @@ app.UseEndpoints(endpoints =>
   });
 ```
 
-Will scan for implementations of IEndpoint, and IEndpointHandler and wire them into routing
+Will scan for implementations of IEndpoint and wire them into routing
 
 ## IEndpoint
 ```csharp
-public interface IEndpoint  
-{  
-    Task HandleRequestAsync(EndpointContext endpointContext);  
-}  
+public interface IEndpoint {}
 ```
+Expects there to be a Handle or HandleAsync method.
+### Parameters
+* Predefined request objects can be used: HttpContext, HttpRequest, HttpResponse, ClaimsPrincipal & CancellationToken
+* Route and Query params: bool, byte, u/short, u/int, u/long, float, double, decimal, Guid, Date/Time/Offset
+* Object not matching these will be expected to be retrieved from the body as Json
+
+### Return Object
+* void/Task: 201 response
+* string: 200 plain text response
+* IEndpointResult: will be handle by the IEndpointResult
+* object: 200 & json
 
 ## Routing
 Can apply routing and methods via attributes.
@@ -37,7 +45,7 @@ Can apply routing and methods via attributes.
 [Get("TestRoute/{id:int}")]
 public class SampleEndpoint : IEndpoint
 {  
-    Task HandleRequestAsync(EndpointContext endpointContext);  
+    Task<Result> HandleAsync(int id, CancellationToken requestAborted);  
 }  
 ```
 Default routing pattern is "[endpoint]".  
@@ -57,7 +65,7 @@ POST: /Animal/Dog
 [KnownTypes("Cow", typeof(Cow))]
 [KnownTypes("Dog", typeof(Dog))]
 [Post("[controller]/[type]")]
-public class AnimalEndpointHandler<TAnimal> : IJsonEndpointHandler<TAnimal, string> where TAnimal : IAnimal
+public class AnimalEndpointHandler<TAnimal> : IEndpoint where TAnimal : IAnimal
 {
     public Task<string> HandleAsync(TAnimal body, CancellationToken cancellationToken)
     {
