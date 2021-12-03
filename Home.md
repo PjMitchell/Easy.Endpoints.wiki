@@ -35,7 +35,7 @@ Expects there to be a Handle or HandleAsync method.
 ### Return Object
 * void/Task: 201 response
 * string: 200 plain text response
-* IEndpointResult: will be handle by the IEndpointResult
+* IEndpointResult: will be handle by the [IEndpointResult](https://github.com/PjMitchell/Easy.Endpoints/wiki/IEndpointResult)
 * object: 200 & json
 
 ## Routing
